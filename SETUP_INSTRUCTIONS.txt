@@ -1,0 +1,60 @@
+# JobReady Project Setup Guide
+
+## Prerequisites
+1. Java Development Kit (JDK) 8 or 11
+2. Apache Tomcat 9.x
+3. A modern web browser
+
+## Quick Start
+
+### Option 1: Using Tomcat Directly
+1. Copy the entire project folder to: `C:\apache-tomcat-9.0.109\webapps\Jobready`
+2. Start Tomcat:
+   ```
+   C:\apache-tomcat-9.0.109\bin\startup.bat
+   ```
+3. Open in browser: http://localhost:8080/Jobready/
+
+### Option 2: Using Eclipse
+1. Open Eclipse
+2. Select `File` > `Import` > `Maven` > `Existing Maven Projects`
+3. Browse to the project folder and select `pom.xml`
+4. Right-click project > `Run As` > `Run on Server` > Select Tomcat 9
+
+## Project Structure
+```
+Jobready/
+├── src/
+│   └── main/
+│       ├── java/      # Java source files
+│       └── webapp/    # JSP, HTML, CSS, JS files
+│           └── WEB-INF/
+│               └── web.xml
+├── .vscode/          # VS Code settings
+├── target/           # Compiled files (auto-generated)
+├── pom.xml           # Maven configuration
+└── *.bat             # Utility scripts
+```
+
+## Troubleshooting
+1. **Port 8080 in use?**
+   - Change port in `conf/server.xml`
+   - Or run: `netstat -ano | findstr 8080` and close the process
+
+2. **Java version issues**
+   - Ensure JAVA_HOME is set: `echo %JAVA_HOME%`
+   - Should point to JDK folder (e.g., `C:\Program Files\Java\jdk-11.0.2`)
+
+3. **Missing dependencies**
+   - Right-click project > `Maven` > `Update Project`
+   - Check `Problems` view in Eclipse for errors
+
+## Backup & Restore
+- Run `backup_project.bat` to create a backup
+- Restore by copying files to a new Tomcat webapps folder
+
+## Support
+For issues, check:
+- Tomcat logs in `logs/`
+- Browser Developer Tools (F12) for JavaScript errors
+- Eclipse Error Log view
